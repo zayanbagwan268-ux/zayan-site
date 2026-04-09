@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+height:100vh;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+font-family:'Patrick Hand',sans-serif;
+padding:20px;
+}
+
+h1{
+color:white;
+font-size:8vw;
+line-height:1.2;
+}
+
+.message{
+color:white;
+font-size:4vw;
+margin-top:20px;
+max-width:90%;
+}
+
+/* hearts */
+
+.heart{
+position:fixed;
+top:-20px;
+color:white;
+font-size:18px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>
+Happiest Birthday <br>
+Mahek Didi
+</h1>
+
+<p class="message">
+Enjoy your special day and celebrate every beautiful moment.  
+May your life always be filled with happiness, success and endless smiles.  
+Keep shining and keep inspiring everyone around you ✨
+</p>
+
+<script>
+
+/* heart rain */
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(10+Math.random()*25)+"px";
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+}
+
+setInterval(createHeart,150);
+
+</script>
+
+</body>
+</html>
